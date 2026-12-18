@@ -93,16 +93,16 @@ body{margin:0;padding:0;background:#FAF9FE;}
 
   while(wrap.firstChild) root.appendChild(wrap.firstChild);
 
-  // Единый обработчик для всех карточек: работает и после перестроения сетки.
-  root.addEventListener('click', e=>{
-    const btn = e.target && e.target.closest ? e.target.closest('.db-btn') : null;
-    if (!btn || !root.contains(btn)) return;
-    const card = btn.closest('.db-card');
-    if (!card) return;
-    e.preventDefault();
-    e.stopPropagation();
-    card.classList.toggle('is-open');
-  }, true);
+  root.querySelectorAll('.db-card').forEach(card=>{
+    const btn=card.querySelector('.db-btn');
+    if(!btn||btn.dataset.bound==='1') return;
+    btn.dataset.bound='1';
+    btn.addEventListener('click', e=>{
+      e.preventDefault();
+      e.stopPropagation();
+      card.classList.toggle('is-open');
+    });
+  });
 
   const title = root.querySelector('.db-title');
   const list = root.querySelector('.db-list');
@@ -191,16 +191,16 @@ body{margin:0;padding:0;background:#FAF9FE;}
 
   while(wrap.firstChild) root.appendChild(wrap.firstChild);
 
-  // Единый обработчик для всех карточек: работает и после перестроения сетки.
-  root.addEventListener('click', e=>{
-    const btn = e.target && e.target.closest ? e.target.closest('.db-btn') : null;
-    if (!btn || !root.contains(btn)) return;
-    const card = btn.closest('.db-card');
-    if (!card) return;
-    e.preventDefault();
-    e.stopPropagation();
-    card.classList.toggle('is-open');
-  }, true);
+  root.querySelectorAll('.db-card').forEach(card=>{
+    const btn=card.querySelector('.db-btn');
+    if(!btn||btn.dataset.bound==='1') return;
+    btn.dataset.bound='1';
+    btn.addEventListener('click', e=>{
+      e.preventDefault();
+      e.stopPropagation();
+      card.classList.toggle('is-open');
+    });
+  });
 
   const title = root.querySelector('.db-title');
   const list = root.querySelector('.db-list');
@@ -289,16 +289,16 @@ body{margin:0;padding:0;background:#FAF9FE;}
 
   while(wrap.firstChild) root.appendChild(wrap.firstChild);
 
-  // Единый обработчик для всех карточек: работает и после перестроения сетки.
-  root.addEventListener('click', e=>{
-    const btn = e.target && e.target.closest ? e.target.closest('.db-btn') : null;
-    if (!btn || !root.contains(btn)) return;
-    const card = btn.closest('.db-card');
-    if (!card) return;
-    e.preventDefault();
-    e.stopPropagation();
-    card.classList.toggle('is-open');
-  }, true);
+  root.querySelectorAll('.db-card').forEach(card=>{
+    const btn=card.querySelector('.db-btn');
+    if(!btn||btn.dataset.bound==='1') return;
+    btn.dataset.bound='1';
+    btn.addEventListener('click', e=>{
+      e.preventDefault();
+      e.stopPropagation();
+      card.classList.toggle('is-open');
+    });
+  });
 
   const title = root.querySelector('.db-title');
   const list = root.querySelector('.db-list');
